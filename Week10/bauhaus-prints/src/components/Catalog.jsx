@@ -1,9 +1,16 @@
 import { useSelector, useDispatch } from "react-redux";
 import { PRINTS } from "../data/prints";
 import { itemAdded } from "../features/cartSlice";
-import { filterChanged, selectColourFilter } from "../features/uiSlice";
+import {
+  filterChanged,
+  favouritesOnlyToggled,
+  selectColourFilter,
+  selectShowFavouritesOnly,
+  selectVisiblePrints,
+} from "../features/uiSlice";
 import {
   favouriteToggled,
+  favouritesCleared,
   selectFavouriteIds,
 } from "../features/favouritesSlice";
 
@@ -19,11 +26,13 @@ const Catalog = () => {
   const dispatch = useDispatch();
   const colourFilter = useSelector(selectColourFilter);
   const favouriteIds = useSelector(selectFavouriteIds);
+  const showFavouritesOnly = useSelector(selectShowFavouritesOnly);
+  const visiblePrints = useSelector(selectVisiblePrints);
 
-  const visible =
-    colourFilter === "all"
-      ? PRINTS
-      : PRINTS.filter((print) => print.colour === colourFilter);
+//   // Both filters apply at once: colour AND favourited.
+//   const visible = PRINTS.filter(
+//     (print) => colourFilter === "all" || print.colour === colourFilter,
+//   ).filter((print) => !showFavouritesOnly || favouriteIds.includes(print.id));
 
   return (
     <section>
@@ -43,10 +52,32 @@ const Catalog = () => {
             </button>
           );
         })}
+
+        <button
+          onClick={() => dispatch(favouritesOnlyToggled())}
+          aria-pressed={showFavouritesOnly}
+          className={`flex flex-1 items-center justify-center gap-2 px-2 py-2 text-xs font-black uppercase ${
+            showFavouritesOnly ? "bg-ink text-paper" : "bg-paper"
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className={`h-3 w-3 border-2 ${
+              showFavouritesOnly ? "border-paper bg-paper" : "border-ink bg-ink"
+            }`}
+          />
+          Fav
+        </button>
       </div>
 
+      {visiblePrints.length === 0 && (
+        <p className="border-b-4 border-ink px-4 py-6 text-sm">
+          No prints match these filters.
+        </p>
+      )}
+
       <ul className="grid grid-cols-2">
-        {visible.map((print) => {
+        {visiblePrints.map((print) => {
           // Filled or empty comes from the store, not from useState.
           const isFavourite = favouriteIds.includes(print.id);
 
@@ -84,6 +115,15 @@ const Catalog = () => {
           );
         })}
       </ul>
+
+      {favouriteIds.length > 0 && (
+        <button
+          onClick={() => dispatch(favouritesCleared())}
+          className="w-full px-4 py-3 text-xs font-black uppercase tracking-widest underline"
+        >
+          Clear favourites
+        </button>
+      )}
     </section>
   );
 };
