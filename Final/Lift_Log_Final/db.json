@@ -1,0 +1,64 @@
+{
+  "todos": [
+    {
+      "id": 1,
+      "title": "Bench press",
+      "weight": 135,
+      "done": false,
+      "history": [
+        {
+          "date": "2026-12-01T18:00:00.000Z",
+          "sets": [
+            {
+              "weight": 125,
+              "reps": 8
+            },
+            {
+              "weight": 135,
+              "reps": 6
+            },
+            {
+              "weight": 135,
+              "reps": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Squat",
+      "weight": 185,
+      "done": false,
+      "history": []
+    },
+    {
+      "weight": null,
+      "history": [
+        {
+          "date": "2026-12-03T18:00:00.000Z",
+          "sets": [
+            {
+              "weight": null,
+              "reps": 20
+            },
+            {
+              "weight": null,
+              "reps": 15
+            }
+          ]
+        }
+      ],
+      "id": 3,
+      "title": "Push-ups",
+      "done": true
+    },
+    {
+      "weight": null,
+      "history": [],
+      "id": 4,
+      "title": "Plank",
+      "done": true
+    }
+  ]
+}
